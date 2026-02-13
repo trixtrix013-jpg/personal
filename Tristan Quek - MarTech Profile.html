@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tristan Quek - MarTech Operations Lead | HubSpot Architecture & Digital Transformation">
+    <meta name="keywords" content="MarTech, HubSpot, Operations, Singapore, Digital Strategy">
+    <meta name="author" content="Tristan Quek">
+    <title>Tristan Quek | MarTech Operations Lead</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0f3a5e;
+            --primary-blue: #1e5a96;
+            --accent-blue: #2a7ab8;
+            --light-gray: #f5f7fa;
+            --text-dark: #1a1a1a;
+            --text-light: #555555;
+            --border-gray: #e0e0e0;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-gray);
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            background: var(--white);
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            border-bottom: 3px solid var(--accent-blue);
+            padding-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* About Section */
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-gray);
+        }
+
+        .timeline-item {
+            margin-left: 80px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -60px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 2px var(--accent-blue);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-role {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-bullets {
+            list-style: none;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .timeline-bullets li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-bullets li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-blue);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(42, 122, 184, 0.2);
+        }
+
+        /* Projects */
+        .project-card {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent-blue);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .project-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+        }
+
+        .project-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: rgba(30, 90, 150, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-text {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .qr-section h3 {
+            margin-top: 0;
+        }
+
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .qr-image {
+            width: 180px;
+            height: 180px;
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            padding: 8px;
+            background: var(--white);
+        }
+
+        .qr-text {
+            text-align: left;
+            max-width: 300px;
+        }
+
+        .qr-text p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .contact-value:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-profile {
+                flex-direction: column;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                margin-left: 50px;
+            }
+
+            .timeline-item::before {
+                left: -40px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .qr-container {
+                flex-direction: column;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Smooth Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Tristan Quek</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-profile">
+                <div class="hero-photo">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/fe63f60c-ef1e-4397-87e6-351d69d4e759" alt="Tristan Quek - Professional Photo">
+                </div>
+                <div class="hero-text">
+                    <h1>Architecting Digital Ecosystems That Drive Revenue</h1>
+                    <p class="hero-subtitle">I bridge the gap between "Buying Technology" and "Business Growth." A MarTech Operations Lead with 15+ years of experience helping Singaporean enterprises build scalable, compliant, and automated digital engines.</p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2>From Creative Content to Technical Infrastructure</h2>
+        <p class="about-text">In the transition to Singapore's Smart Nation economy, technology is rarely the bottleneck—adoption and governance are.</p>
+        
+        <p class="about-text">With over 15 years of experience across Tech, SaaS, and Education, I specialize in the "Operational" side of marketing. My career is defined by a strategic pivot: while I began in content creation, I quickly realized that great stories fail without the right infrastructure to deliver them.</p>
+        
+        <p class="about-text">Most recently at RYNAN Technologies, I led the zero-to-one digital transformation of a regional manufacturer. I moved the organization from fragmented spreadsheets to a fully integrated HubSpot ecosystem, reducing operational overhead by 40% and establishing the company's first GDPR-compliant data governance framework.</p>
+        
+        <p class="about-text">Today, I focus on Product Positioning and Digital IT Strategy. I don't just run campaigns; I build the automated workflows, data pipelines, and sales enablement structures that allow businesses to scale securely and efficiently.</p>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="container">
+        <h2>Experience Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2026 (Present)</div>
+                <div class="timeline-role">Independent Strategic Competency Development</div>
+                <div class="timeline-company">BCG RISE 2.0 | Singapore</div>
+                <ul class="timeline-bullets">
+                    <li>Focusing on Go-To-Market Strategy and Product Lifecycle Innovation</li>
+                    <li>Aligning expertise with Singapore's 2030 Digital Economy roadmap</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2020 – 2025</div>
+                <div class="timeline-role">Digital Marketing & Operations Lead</div>
+                <div class="timeline-company">RYNAN Technologies | Singapore</div>
+                <ul class="timeline-bullets">
+                    <li>The Pivot: Evolved from Content Specialist to Head of Digital Ops</li>
+                    <li>Orchestrated zero-to-one HubSpot migration and drove 400% digital audience growth</li>
+                    <li>Established GDPR-compliant data governance framework for regional compliance</li>
+                    <li>Reduced operational overhead by 40% through automated workflows</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2019 – 2020</div>
+                <div class="timeline-role">Digital Lead Generation Specialist</div>
+                <div class="timeline-company">KIDDET | Singapore</div>
+                <ul class="timeline-bullets">
+                    <li>Engineered cross-channel acquisition strategies for parent-centric marketplace</li>
+                    <li>Consulted B2B partners on Local SEO, increasing enrollment inquiries</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2017 – 2020</div>
+                <div class="timeline-role">Marketing & Operations Manager</div>
+                <div class="timeline-company">CUTQ (Epic Enterprises) | Singapore</div>
+                <ul class="timeline-bullets">
+                    <li>Led UI/UX redesign and product roadmap for App Version 3</li>
+                    <li>Achieved 270% user base growth through product-led acquisition</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2010 – 2017</div>
+                <div class="timeline-role">Education Assistant Manager - Programme Development</div>
+                <div class="timeline-company">ELCHEMI Education | Singapore</div>
+                <ul class="timeline-bullets">
+                    <li>Managed large-scale Ed-Tech deployments for Government stakeholders (MOE, IDA)</li>
+                    <li>Foundation of technical operations and stakeholder management expertise</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="container">
+        <h2>Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-tag">🏛 MarTech Architecture</div>
+            <div class="skill-tag">⚙️ HubSpot CRM (Admin)</div>
+            <div class="skill-tag">🛡 Data Governance (PDPA/GDPR)</div>
+            <div class="skill-tag">📈 B2B Go-To-Market Strategy</div>
+            <div class="skill-tag">🤖 GenAI Workflow Automation</div>
+            <div class="skill-tag">📊 Performance Analytics (Looker)</div>
+            <div class="skill-tag">🤝 Sales Enablement</div>
+            <div class="skill-tag">🔄 Product Lifecycle Management</div>
+            <div class="skill-tag">🗣 Stakeholder Management</div>
+            <div class="skill-tag">🧩 System Integration (API/Web)</div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="container">
+        <h2>Portfolio Highlights</h2>
+
+        <div class="project-card">
+            <span class="project-label">RYNAN TECHNOLOGIES</span>
+            <div class="project-title">The "Single Source of Truth" Ecosystem</div>
+            <div class="project-text">
+                <strong>Challenge:</strong> RYNAN's marketing data was siloed across Excel, Google Ads, and Mailchimp, making ROI attribution impossible.<br><br>
+                <strong>Solution:</strong> Architected a full HubSpot implementation, integrating Web, Ads, and Sales pipelines into one dashboard.<br><br>
+                <strong>Impact:</strong> Reduced reporting man-hours by 40% and provided real-time visibility into "Ad Spend vs. Lead Quality."
+            </div>
+        </div>
+
+        <div class="project-card">
+            <span class="project-label">RYNAN TECHNOLOGIES</span>
+            <div class="project-title">GDPR Governance from Scratch</div>
+            <div class="project-text">
+                <strong>Challenge:</strong> Expanding into global markets exposed the company to regulatory risks regarding patient/customer data.<br><br>
+                <strong>Solution:</strong> Built a comprehensive Data Governance Framework, appointing a DPO and implementing strict consent management protocols.<br><br>
+                <strong>Impact:</strong> Achieved 100% compliance for regional campaigns and protected the brand from regulatory liability.
+            </div>
+        </div>
+
+        <div class="project-card">
+            <span class="project-label">RYNAN TECHNOLOGIES</span>
+            <div class="project-title">GenAI Content Engine</div>
+            <div class="project-text">
+                <strong>Challenge:</strong> The content team could not keep up with the volume required for two distinct business units (Industrial vs. Agri-Tech).<br><br>
+                <strong>Solution:</strong> Developed a proprietary GenAI workflow with prompt libraries indexed to historical brand voice assets.<br><br>
+                <strong>Impact:</strong> Accelerated production speed while maintaining 100% brand voice consistency across diverse technical verticals.
+            </div>
+        </div>
+
+        <div class="project-card">
+            <span class="project-label">RYNAN TECHNOLOGIES</span>
+            <div class="project-title">Enterprise "Content-to-Commerce"</div>
+            <div class="project-text">
+                <strong>Challenge:</strong> High social engagement was not translating into B2B sales pipeline.<br><br>
+                <strong>Solution:</strong> Refined Buyer Personas using CRM data and created solution-centric sales collateral (Case Studies/Decks).<br><br>
+                <strong>Impact:</strong> Directly linked content consumption to measurable MQL lift, proving marketing's value to the Sales team.
+            </div>
+        </div>
+    </section>
+
+    <!-- QR Code Section -->
+    <section class="container">
+        <div class="qr-section">
+            <h3>Download My Full CV</h3>
+            <div class="qr-container">
+                <div>
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/f5c2b7fa-4dbb-474d-9950-429be4a79474.png" alt="Scan QR code to download CV" class="qr-image">
+                </div>
+                <div class="qr-text">
+                    <p><strong>Scan with your phone camera</strong> to download my complete CV and detailed work experience.</p>
+                    <p>Contains comprehensive project details, technical certifications, and performance metrics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+        <h2>Let's Connect</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">✉</div>
+                <div class="contact-details">
+                    <div class="contact-label">Email</div>
+                    <a href="mailto:quetristan@gmail.com" class="contact-value">quetristan@gmail.com</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-details">
+                    <div class="contact-label">Phone</div>
+                    <a href="tel:+6591442965" class="contact-value">+65 9144 2965</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">in</div>
+                <div class="contact-details">
+                    <div class="contact-label">LinkedIn</div>
+                    <a href="https://www.linkedin.com/in/tristan-quek/" target="_blank" class="contact-value">linkedin.com/in/tristan-quek</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-details">
+                    <div class="contact-label">Location</div>
+                    <div class="contact-value">Singapore</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Tristan Quek. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Architecting Digital Ecosystems That Drive Revenue</p>
+    </footer>
+</body>
+</html>
